@@ -1,0 +1,591 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#F5F6FA;
+}
+
+:root{
+
+    --sidebar:#1B1D2A;
+    --orange:#F39C3D;
+
+    --background:#F5F6FA;
+    --card:#FFFFFF;
+
+    --heading:#2D3142;
+    --text:#7B8192;
+
+    --border:#ECEEF4;
+
+    --shadow:0 12px 30px rgba(15,23,42,.06);
+
+    --radius:14px;
+
+}
+
+.app{
+
+    display:flex;
+    min-height:100vh;
+    background:var(--background);
+
+}
+
+/* ---------------- Sidebar ---------------- */
+
+.sidebar{
+
+    width:245px;
+    background:var(--sidebar);
+
+    color:white;
+
+    padding:34px 24px;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.logo{
+
+    font-size:30px;
+    font-weight:700;
+
+    margin-bottom:45px;
+
+    color:white;
+
+}
+
+.logo span{
+
+    color:var(--orange);
+
+}
+
+.menu{
+
+    list-style:none;
+
+}
+
+.menu li{
+
+    display:flex;
+    align-items:center;
+
+    gap:14px;
+
+    padding:15px 18px;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+
+    color:#C8CBD6;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.menu li svg{
+
+    font-size:20px;
+
+}
+
+.menu li:hover{
+
+    background:rgba(255,255,255,.06);
+
+    color:white;
+
+}
+
+.menu .active{
+
+    background:var(--orange);
+
+    color:white;
+
+    font-weight:600;
+
+    box-shadow:0 8px 18px rgba(243,156,61,.25);
+
+}
+
+/* ---------------- Main ---------------- */
+
+.main{
+
+    flex:1;
+
+    padding:42px;
+
+    overflow:auto;
+
+}
+
+/* ---------------- Navbar ---------------- */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:35px;
+
+}
+
+.navbar h1{
+
+    font-size:42px;
+
+    color:var(--heading);
+
+    font-weight:700;
+
+    margin-bottom:6px;
+
+}
+
+.navbar p{
+
+    color:var(--text);
+
+    font-size:15px;
+
+}
+
+.nav-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.search{
+
+    width:220px;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    border:1px solid var(--border);
+
+    outline:none;
+
+    font-size:14px;
+
+    background:white;
+
+}
+
+.search:focus{
+
+    border-color:var(--orange);
+
+}
+
+.profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.avatar{
+
+    width:46px;
+    height:46px;
+
+    border-radius:50%;
+
+    background:var(--orange);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:700;
+
+    box-shadow:0 5px 15px rgba(243,156,61,.3);
+
+}
+
+.profile h4{
+
+    font-size:15px;
+
+    color:var(--heading);
+
+}
+
+.profile p{
+
+    font-size:13px;
+
+    color:var(--text);
+
+}
+
+
+/* =======================
+   KPI Cards
+======================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:24px;
+
+    margin-bottom:30px;
+
+}
+
+.card{
+
+    background:var(--card);
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    padding:26px;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.card-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:16px;
+
+    color:var(--text);
+
+    font-size:14px;
+
+    font-weight:500;
+
+}
+
+.card h2{
+
+    font-size:44px;
+
+    color:var(--heading);
+
+    margin-bottom:10px;
+
+    font-weight:700;
+
+}
+
+.growth{
+
+    color:var(--orange);
+
+    font-size:13px;
+
+    font-weight:600;
+
+}
+
+/* =======================
+   Content Layout
+======================= */
+
+.content{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:24px;
+
+}
+
+/* =======================
+   Employee Table
+======================= */
+
+.table-container{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    padding:28px;
+
+}
+
+.table-container h2{
+
+    color:var(--heading);
+
+    margin-bottom:24px;
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+th{
+
+    color:var(--heading);
+
+    font-size:14px;
+
+    font-weight:600;
+
+    padding:16px 12px;
+
+    border-bottom:1px solid var(--border);
+
+}
+
+td{
+
+    padding:18px 12px;
+
+    color:var(--text);
+
+    border-bottom:1px solid var(--border);
+
+}
+
+tr:last-child td{
+
+    border-bottom:none;
+
+}
+
+/* =======================
+   Status Badge
+======================= */
+
+.status{
+
+    padding:7px 14px;
+
+    border-radius:20px;
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    display:inline-block;
+
+}
+
+.active{
+
+    background:#27AE60;
+
+}
+
+.leave{
+
+    background:var(--orange);
+
+}
+
+/* =======================
+   Activity Card
+======================= */
+
+.activity{
+
+    background:white;
+
+    border-radius:var(--radius);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+    padding:28px;
+
+}
+
+.activity h2{
+
+    color:var(--heading);
+
+    margin-bottom:22px;
+
+    font-size:18px;
+
+}
+
+.activity ul{
+
+    list-style:none;
+
+}
+
+.activity li{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:16px 0;
+
+    border-bottom:1px solid var(--border);
+
+    color:var(--text);
+
+    font-size:14px;
+
+}
+
+.activity li:last-child{
+
+    border-bottom:none;
+
+}
+
+.activity li::before{
+
+    content:"";
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:var(--orange);
+
+    flex-shrink:0;
+
+}
+
+/* =======================
+   Responsive
+======================= */
+
+@media (max-width:1100px){
+
+    .cards{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+    .content{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+@media (max-width:900px){
+
+    .sidebar{
+
+        display:none;
+
+    }
+
+    .main{
+
+        padding:24px;
+
+    }
+
+}
+
+@media (max-width:650px){
+
+    .cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .navbar{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:18px;
+
+    }
+
+    .nav-right{
+
+        width:100%;
+
+        justify-content:space-between;
+
+    }
+
+    .search{
+
+        width:100%;
+
+    }
+
+}
