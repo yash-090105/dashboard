@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./App.css";
+import { Routes, Route } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -7,47 +7,69 @@ import StatsCard from "./components/StatsCard";
 import EmployeeTable from "./components/EmployeeTable";
 import RecentActivity from "./components/RecentActivity";
 
+import Employees from "./pages/Employees";
+import Analytics from "./pages/Analytics";
+import BotAnalytics from "./pages/BotAnalytics";
+
 function App() {
   const [dashboard, setDashboard] = useState({
-  newJoiners: 0,
-  completed: 0,
-  pending: 0,
-});
+    newJoiners: 0,
+    completed: 0,
+    pending: 0,
+  });
 
-useEffect(() => {
-  fetch("http://127.0.0.1:8000/dashboard")
-    .then((res) => res.json())
-    .then((data) => setDashboard(data))
-    .catch((err) => console.error(err));
-}, []);
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/dashboard")
+      .then((res) => res.json())
+      .then((data) => setDashboard(data))
+      .catch((err) => console.error(err));
+  }, []);
+
   return (
     <div className="app">
       <Sidebar />
 
       <div className="main">
-        <Navbar />
+        <Routes>
 
-        <div className="cards">
-           <StatsCard
-  title="New Joiners Today"
-  value={dashboard.newJoiners}
-/>
+          {/* Dashboard (Home Page) */}
+          <Route
+            path="/"
+            element={
+              <>
+                <Navbar />
 
-<StatsCard
-  title="Completed Onboardings"
-  value={dashboard.completed}
-/>
+                <div className="cards">
+                  <StatsCard
+                    title="New Joiners Today"
+                    value={dashboard.newJoiners}
+                  />
 
-<StatsCard
-  title="Pending Tasks"
-  value={dashboard.pending}
-/>
-        </div>
+                  <StatsCard
+                    title="Completed Onboardings"
+                    value={dashboard.completed}
+                  />
 
-        <div className="content">
-          <EmployeeTable />
-          <RecentActivity />
-        </div>
+                  <StatsCard
+                    title="Pending Tasks"
+                    value={dashboard.pending}
+                  />
+                </div>
+
+                <div className="content">
+                  <EmployeeTable />
+                  <RecentActivity />
+                </div>
+              </>
+            }
+          />
+
+          {/* Other Pages */}
+          <Route path="/employees" element={<Employees />} />
+          <Route path="/analytics" element={<Analytics />} />
+          <Route path="/bot-analytics" element={<BotAnalytics />} />
+
+        </Routes>
       </div>
     </div>
   );
